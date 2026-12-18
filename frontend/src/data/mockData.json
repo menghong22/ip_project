@@ -1,0 +1,54 @@
+{
+  "equipment": [
+    {
+      "id": 1,
+      "name": "Digital Storage Oscilloscope",
+      "category": "Electronics",
+      "serialNumber": "OSC-2026-001",
+      "status": "available",
+      "specs": "100MHz, 2-channel, 1GSa/s sampling rate"
+    },
+    {
+      "id": 2,
+      "name": "Arduino Mega 2560 Kit",
+      "category": "Microcontrollers",
+      "serialNumber": "ARD-2026-014",
+      "status": "checked_out",
+      "specs": "ATmega2560 board, sensors, breadboard, jumper bundle"
+    },
+    {
+      "id": 3,
+      "name": "Benchtop DC Power Supply",
+      "category": "Electronics",
+      "serialNumber": "PWR-2026-007",
+      "status": "maintenance",
+      "specs": "0-30V, 5A programmable dual output"
+    },
+    {
+      "id": 4,
+      "name": "Logic Analyzer 16-Ch",
+      "category": "Diagnostics",
+      "serialNumber": "LGA-2026-003",
+      "status": "available",
+      "specs": "USB protocol decoder for SPI, I2C, and UART"
+    }
+  ],
+  "loans": [
+    {
+      "id": 101,
+      "userId": 1,
+      "equipmentId": 2,
+      "borrowDate": "2026-12-10",
+      "returnDate": "2026-12-20",
+      "status": "active"
+    },
+    {
+      "id": 102,
+      "userId": 1,
+      "equipmentId": 1,
+      "borrowDate": "2026-12-21",
+      "returnDate": "2026-12-24",
+      "status": "pending"
+    }
+  ]
+}
