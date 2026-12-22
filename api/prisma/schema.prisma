@@ -1,0 +1,55 @@
+// use prisma-8
+
+enum UserRole {
+  student
+  lab_assistant
+}
+
+enum EquipmentStatus {
+  available
+  checked_out
+  maintenance
+}
+
+enum LoanStatus {
+  pending
+  active
+  rejected
+  returned
+  overdue
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(student)
+  createdAt DateTime @default(now())
+  loans     Loan[]
+}
+
+model Equipment {
+  id           Int             @id @default(autoincrement())
+  name         String
+  category     String
+  serialNumber String          @unique
+  status       EquipmentStatus @default(available)
+  specs        String
+  createdAt    DateTime        @default(now())
+  loans        Loan[]
+}
+
+model Loan {
+  id              Int        @id @default(autoincrement())
+  userId          Int
+  equipmentId     Int
+  borrowDate      DateTime
+  returnDate      DateTime
+  status          LoanStatus @default(pending)
+  rejectionReason String?
+  createdAt       DateTime   @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+}
