@@ -9,8 +9,8 @@ interface MockDatabase {
 const seed = mockData as MockDatabase
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-let equipmentDb: Equipment[] = structuredClone(seed.equipment)
-let loansDb: Loan[] = structuredClone(seed.loans)
+const equipmentDb: Equipment[] = structuredClone(seed.equipment)
+const loansDb: Loan[] = structuredClone(seed.loans)
 let nextLoanId = 200
 let nextEquipmentId = 10
 

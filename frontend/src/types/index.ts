@@ -20,3 +20,17 @@ export interface Loan {
   status: LoanStatus
   rejectionReason?: string
 }
+
+export interface LoanRequestInput {
+  userId: number
+  equipmentId: number
+  borrowDate: string
+  returnDate: string
+}
+
+export interface NewEquipmentInput {
+  name: string
+  category: string
+  serialNumber: string
+  specs: string
+}
