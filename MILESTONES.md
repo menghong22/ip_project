@@ -1,5 +1,6 @@
-## M1 — Frontend Prototype
-
-### Explain your design: What state lives in the store and what stays inside a component? Why?
-- **In the Pinia store (`labStore`):** Shared domain data and async request status (`equipment`, `loans`, `loading`, `error`) plus role-aware actions (`submitLoanRequest`, `approveLoan`, `rejectLoan`, `markLoanReturned`, `addEquipment`). Multiple routes must stay synchronized when inventory or loan statuses change.
-- **Inside components:** Ephemeral UI state—category filter selection, search query, form input drafts (`borrowDate`, `returnDate`, new equipment fields), inline validation errors, and rejection-reason inputs—stays local. Unsubmitted drafts do not need to be shared across routes.
+## Milestone 2 (M2) — Backend API & Database Integration
+- Built NestJS backend API under `api/` with PostgreSQL (`lab_lend`) and Prisma 8 migrations.
+- Implemented raw SQL CRUD services using `pg.Pool` (`UsersService`, `EquipmentService`, `LoansService`) aligned with PostgreSQL `CHECK` constraints instead of legacy enum casts.
+- Configured global `ValidationPipe` and CORS in `api/src/main.ts`.
+- Verified end-to-end smoke tests (`POST /users`, `POST /equipment`, `POST /loans` flipping equipment to `checked_out`, `PATCH /loans/:id` returning equipment to `available`, `DELETE` cleanup returning `204`, and `400`/`404` error handling).
+- Added API documentation in `frontend/docs/api.md` and root `docker-compose.yml`.
