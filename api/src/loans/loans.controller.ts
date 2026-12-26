@@ -13,7 +13,13 @@ import {
 import { CreateLoanDto } from './dto/create-loan.dto.js';
 import { UpdateLoanDto } from './dto/update-loan.dto.js';
 import { LoansService } from './loans.service.js';
+import { UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
+@ApiTags('loans')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
 @Controller('loans')
 export class LoansController {
   constructor(private readonly loansService: LoansService) {}

@@ -31,3 +31,14 @@
 - Ran the Week 9 security checklist and documented findings/fixes (`.env` excluded, CORS configured, DTO validation active).
 - Completed the practice-session demo and pushed/tagged `m3`.
 - **Explain — Token storage:** In `frontend/src/stores/auth.ts`, the JWT access token is stored in `localStorage` so sessions persist across reloads and can be attached as a `Bearer` header. This protects against CSRF (unlike cookies, it is not automatically sent on cross-site requests) but exposes the token to XSS if malicious JavaScript executes in the origin; mitigations include Vue template escaping (no `v-html`), strict TypeScript, and backend authorization guards, with short-lived access tokens plus `HttpOnly`, `SameSite` refresh cookies as a production improvement.
+
+## Milestone 4 (M4) — Feature complete
+
+- End-to-end MVP flows verified (auth, equipment browsing, loan requests, approvals/returns, persistence)
+- Stretch feature implemented: scheduled overdue reminders (`@nestjs/schedule`, `RemindersModule`, `RemindersService` with idempotent `overdue_reminded_at` check)
+- Swagger / OpenAPI documentation configured at `/api/docs` with Bearer auth
+- Unit tests (`vitest`) and e2e tests (`supertest`) passing
+
+### Test & Bug Explanation
+- **Chosen test:** `RemindersService` unit test (`marks unreminded overdue loans once and skips already-reminded ones`).
+- **Bug it catches:** Prevents duplicate/spam overdue notifications when the cron job runs multiple times or overlaps on the same overdue loan, and catches regressions where the `WHERE overdue_reminded_at IS NULL` guard is accidentally removed from the update query.
