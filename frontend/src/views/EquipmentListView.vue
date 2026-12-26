@@ -34,9 +34,6 @@ const filteredEquipment = computed(() =>
           {{ cat === 'all' ? 'All Categories' : cat }}
         </option>
       </select>
-      <button type="button" @click="store.fetchAll({ simulateError: true })">
-        Test Error State
-      </button>
     </div>
 
     <p v-if="store.loading" role="status">Loading equipment inventory...</p>
