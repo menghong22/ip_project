@@ -2,7 +2,7 @@
 name: prisma-composer-core-concepts
 metadata:
   library: "@prisma/composer"
-  library_version: "0.45.0"
+  library_version: "0.47.0"
   version: 2026.9.1
 description: >-
   Use when deploying or managing an app that uses Prisma Composer
@@ -376,15 +376,18 @@ Two kinds of Postgres dependency:
    `targetRef`, the ref every deploy migrates the database to (below).
    Client options never go on the dependency declaration. A contract that
    uses an extension type (for example `pgvector.Vector(length: 1024)`)
+   declares the PostgreSQL extension itself (`extension vector {}` in
+   `contract.prisma`), or its migration fails with
+   `type "vector" does not exist`. It also
    needs the pack's runtime extension when the client is built:
    `export const orm = db.clientWith({ extensions: [pgvectorRuntime] })`,
    where `pgvectorRuntime` is the default export of
    `@prisma/orm-extension-pgvector/runtime`; other runtime options, such as
-   `middleware`, go in the same object. Install the pack at exactly the
-   `@prisma/orm-postgres` version: the pack names the ORM's packages as
-   peers at its own version, so with a mismatch npm refuses the install and
-   pnpm, Yarn and Bun only warn, and the client rejects the extension's
-   values. Composer never looks extensions up itself;
+   `middleware`, go in the same object. Install the pack from the same
+   ORM release as `@prisma/orm-postgres`, at its exact version (an early
+   access pack is numbered like 8.0.1-ea.0): with a pack newer than the app's
+   ORM, npm refuses the install and pnpm, Yarn and Bun only warn, and the
+   client may reject the extension's values. Composer never looks extensions up itself;
    with `binding.client` instead, the first access throws
    "Contract requires extension pack(s) 'pgvector'".
 

@@ -53,3 +53,8 @@ model Loan {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 }
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
