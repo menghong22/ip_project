@@ -42,3 +42,17 @@
 ### Test & Bug Explanation
 - **Chosen test:** `RemindersService` unit test (`marks unreminded overdue loans once and skips already-reminded ones`).
 - **Bug it catches:** Prevents duplicate/spam overdue notifications when the cron job runs multiple times or overlaps on the same overdue loan, and catches regressions where the `WHERE overdue_reminded_at IS NULL` guard is accidentally removed from the update query.
+
+## Milestone 5 (M5) — Deployed
+
+- Dockerfiles added for frontend and backend, with root `docker-compose.yml` covering the stack
+- Stack verified with `docker compose up --build` (or deployed behind Nginx with HTTPS)
+- GitHub Actions workflow (`.github/workflows/ci.yml`) configured to run lint, tests, and build on pushes
+- `README.md` completed and `.env.example` committed with no secrets in Git
+
+### Deployment Pipeline Explanation
+Between `git push` and a change going live:
+1. GitHub receives the push on `main` and triggers `.github/workflows/ci.yml`.
+2. CI installs dependencies, runs lint checks, executes unit/e2e tests, and verifies production builds for the API and frontend.
+3. On the deployment target (server or local Compose workflow), the latest commit is pulled, Docker images are rebuilt with updated environment variables, and Prisma migrations are applied (`prisma migrate deploy`).
+4. Containers restart behind the reverse proxy/port mappings, and health/endpoint checks confirm the new release is serving traffic.
