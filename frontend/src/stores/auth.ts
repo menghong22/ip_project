@@ -21,8 +21,11 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => Boolean(token.value));
   const isStaff = computed(
-    () => user.value?.role === 'admin' || user.value?.role === 'staff',
-  );
+  () =>
+    user.value?.role === 'lab_assistant' ||
+    user.value?.role === 'admin' ||
+    user.value?.role === 'staff',
+);
 
   function setSession(nextToken: string, nextUser: AuthUser) {
     token.value = nextToken;

@@ -26,8 +26,8 @@ async function handleLogout() {
       <strong>LabLend</strong>
       <nav class="nav">
         <RouterLink to="/">Catalog</RouterLink>
-        <RouterLink v-if="auth.isAuthenticated" to="/my-loans">My Loans</RouterLink>
-        <RouterLink v-if="auth.isStaff" to="/assistant">Assistant Dashboard</RouterLink>
+        <RouterLink v-if="!auth.isStaff" to="/my-loans">My Loans</RouterLink>
+        <RouterLink v-if="auth.isStaff" to="/dashboard">Lab Dashboard</RouterLink>
       </nav>
       <div class="auth-controls">
         <template v-if="auth.isAuthenticated">

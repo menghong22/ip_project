@@ -1,7 +1,12 @@
 <script setup lang="ts">
+
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useLabStore } from '@/stores/labStore'
+
+import { useAuthStore } from '../stores/auth';
+
+const auth = useAuthStore();
 
 const store = useLabStore()
 const selectedCategory = ref<string>('all')
@@ -54,7 +59,7 @@ const filteredEquipment = computed(() =>
         <p>Status: <strong>{{ item.status }}</strong></p>
         <div class="actions">
           <RouterLink :to="`/equipment/${item.id}`">Details</RouterLink>
-          <RouterLink v-if="item.status === 'available'" :to="`/equipment/${item.id}/request`">
+          <RouterLink v-if="!auth.isStaff && item.status === 'available'" :to="`/request/${item.id}`">
             Request Loan
           </RouterLink>
         </div>

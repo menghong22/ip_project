@@ -70,11 +70,4 @@ declare module 'vue-router' {
   }
 }
 
-declare module 'vue-router' {
-  interface RouteMeta {
-    requiresAuth?: boolean
-    requiresStaff?: boolean
-  }
-}
-
 export default router
